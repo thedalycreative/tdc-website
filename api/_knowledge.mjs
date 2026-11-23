@@ -48,13 +48,15 @@ Process: 01 Discover & define → 02 Design → 03 Build → 04 Launch & grow (T
 ## Published prices (AUD)
 Website packages (typically 25% deposit to start, balance at launch):
 - Starter · $1,490: up to 3 pages, 1 to 2 weeks. Professional design, mobile-friendly, contact form, basic SEO, Google Business Profile setup, light text editing, SSL, 1 revision round plus handover video.
-- Business (most popular) · $2,950: up to 6 pages, 3 to 4 weeks. Custom design, booking/quote forms, full on-page local SEO, Google Business Profile optimised, copywriting for home and service pages, security hardening, 2 revision rounds, 60-min training.
+- Business (most popular) · $2,950: up to 6 pages, 3 to 4 weeks. Custom design, booking/quote forms, full on-page local SEO, Google Business Profile optimised, copywriting for the Home page and up to 2 service pages, security hardening, 2 revision rounds, 60-min training.
 - Growth · from $4,950: up to 10 pages or a small online shop (up to 25 products), 4 to 6 weeks. Everything in Business plus booking/quote/payment forms, local keyword plan, 1 AI or automation tool included (e.g. a chatbot or enquiry-to-CRM workflow), security review, 3 revision rounds, 90-min training.
 Monthly care plans (first month free with every new website, no lock-in):
 - Essential Care · $79/month: Australian hosting and SSL, updates, daily backups, uptime and security monitoring, small edits charged as you go, replies within 2 business days, client portal login with a brand kit vault (logos, colours, fonts, review QR code).
 - Care Plus · $149/month: everything in Essential plus up to 1 hour of edits/month, monthly plain-English report (delivered in the client portal), AI brand assistant in the portal (captions, Google posts and review replies in the client's voice), quarterly SEO check-up, next-business-day replies.
 Client portal: every care plan includes a login at thedalycreative.com/login. It's brand new, so if a care plan client can't log in yet, ask them to contact Tim to get set up.
-Add-ons: logo design $450 · extra page $250 · copywriting $150/page · extra AI or automation tool from $750 · cyber security check for staff and devices from $490 · changes without a care plan $110/hour.
+Branding packages: Logo Essentials $450 (logo + icon, palette and fonts, web/print files, 2 revision rounds, 1–2 weeks) · Brand Identity $1,250 (everything in Logo Essentials plus logo variations, 6-page brand guide, business card and email signature, 3 social templates, brand kit in the portal vault, 2–3 weeks) · Website + Brand bundle $3,950 (Business website + Brand Identity, saves $250, 4–6 weeks).
+All prices are in AUD and include GST. 25% deposit to start (non-refundable), balance at launch. Domains aren't included (client registers and owns it, about $25/yr for .com.au). First month of care/hosting free with a new site. Care plans: cancel any time with 30 days' notice. Business package copywriting covers the Home page and up to 2 service pages.
+Add-ons: extra page $250 · copywriting for pages not covered by a package $150/page · extra AI or automation tool from $750 · cyber security check for staff and devices from $490 · changes without a care plan $110/hour.
 Clients own their site, domain and content.
 
 ## Selected work

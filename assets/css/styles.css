@@ -584,6 +584,11 @@ a:hover { color: var(--cerise); }
 }
 .form-field .field-error { color: #B3261E; font-size: 0.85rem; font-weight: 600; margin-top: 5px; }
 .form-note { font-size: 0.85rem; color: var(--ink-soft); }
+/* discovery call choice: grouped checkbox + optional call times */
+.form-choice { border: 1.5px solid rgba(42, 30, 63, 0.16); border-radius: 14px; padding: 14px 16px 16px; margin: 0; min-width: 0; display: grid; gap: 14px; scroll-margin-top: 110px; }
+.form-choice legend { font-weight: 700; font-size: 0.92rem; padding: 0 6px; margin-left: -6px; }
+.form-field label.check-row { display: flex; align-items: center; gap: 10px; font-weight: 600; margin: 0; cursor: pointer; }
+.form-field .check-row input[type="checkbox"] { width: 20px; height: 20px; padding: 0; flex: none; accent-color: var(--purple-deep); }
 
 /* flip loader — adapted from css-loaders.com/flipping (Temani Afif), recoloured */
 .loader {
@@ -692,7 +697,7 @@ a:hover { color: var(--cerise); }
 .price-card .price-amount small { font-size: 0.95rem; font-weight: 700; color: var(--ink-soft); margin-left: 4px; }
 .price-card .price-from { display: block; font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 2px; }
 .price-meta { font-size: 0.88rem; color: var(--ink-soft); }
-.price-list { list-style: none; margin: 18px 0 24px; padding: 0; display: grid; gap: 10px; flex: 1; }
+.price-list { list-style: none; margin: 18px 0 24px; padding: 0; display: grid; gap: 10px; flex: 1; align-content: start; }
 .price-list li { position: relative; padding-left: 28px; font-size: 0.95rem; color: var(--ink); }
 /* bullets: two overlapping circles in the card's own colour pair; on card hover the
    second circle slides under the first, one bullet after another, leaving a single dot */
@@ -721,18 +726,24 @@ a:hover { color: var(--cerise); }
 #care .price-card:nth-child(2)     { --b1: var(--purple-mid); --b2: var(--marigold); }
 .price-card .btn { margin-top: auto; }
 .price-card.is-featured { box-shadow: inset 0 0 0 3px var(--purple-deep), 0 2px 4px rgba(42, 30, 63, 0.05), 0 18px 40px -18px rgba(42, 30, 63, 0.34); }
+/* badge sits in the heading row, so it reads (and stacks) with its own plan */
+.price-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 12px; }
 .price-badge {
-  position: absolute; top: -14px; left: clamp(20px, 3vw, 30px);
-  background: var(--purple-deep); color: #fff; font-weight: 700; font-size: 0.8rem;
-  padding: 6px 14px; border-radius: var(--r-pill);
+  background: var(--purple-deep); color: #fff; font-weight: 700; font-size: 0.8rem; line-height: 1.2;
+  padding: 6px 14px; border-radius: var(--r-pill); white-space: nowrap;
 }
+#branding .price-card:nth-child(1) { --b1: var(--orange);     --b2: var(--teal); }
+#branding .price-card:nth-child(2) { --b1: var(--cerise);     --b2: var(--lilac); }
+#branding .price-card:nth-child(3) { --b1: var(--marigold);   --b2: var(--purple-mid); }
+.good-to-know { margin-top: 28px; }
+.gtk-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px clamp(20px, 4vw, 40px); margin: 14px 0 0; }
+.gtk-list dt { font-weight: 700; color: var(--purple-deep); }
+.gtk-list dd { margin: 4px 0 0; color: var(--ink-soft); font-size: 0.95rem; }
 .price-note { color: var(--ink-soft); font-size: 0.9rem; margin-top: 20px; }
 .addon-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
 .addon-list li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(42, 30, 63, 0.1); }
 .addon-list li:last-child { border-bottom: none; }
 .addon-list strong { color: var(--purple-deep); white-space: nowrap; }
-@media (max-width: 700px) { .price-card.is-featured { margin-top: 14px; } }
-.price-card.is-featured h3 { margin-top: 10px; }
 
 /* ---------- client portal: nav link, feature cards, login page ---------- */
 .site-nav a.nav-login { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-soft); }
