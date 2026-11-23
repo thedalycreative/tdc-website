@@ -64,7 +64,7 @@
       <textarea id="tdc-chat-input" rows="1" maxlength="1500" placeholder="Type your message…" autocomplete="off"></textarea>
       <button type="submit" class="tdc-chat-send" aria-label="Send message">→</button>
     </form>
-    <p class="tdc-chat-foot">AI can make mistakes — Tim confirms every quote. <a href="/privacy">Privacy</a></p>`;
+    <p class="tdc-chat-foot">AI can make mistakes. Tim confirms every quote. <a href="/privacy">Privacy</a></p>`;
 
   document.body.append(panel, launcher);
 
@@ -110,15 +110,36 @@
     if (!log.childElementCount) renderAll();
     panel.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('tdc-chat-open');
+    lockPage();
+    syncViewport();
     scroll();
-    input.focus();
+    input.focus({ preventScroll: true });
   };
   const close = () => {
     panel.hidden = true;
     launcher.setAttribute('aria-expanded', 'false');
+    unlockPage();
+    launcher.focus({ preventScroll: true });
+  };
+
+  /* ----- page lock while the full-screen chat is open on phones -----
+     overflow:hidden on <body> doesn't stop iOS Safari scrolling the page
+     underneath, so pin the body in place and restore the scroll on close. */
+  const isPhone = () => window.matchMedia('(max-width: 520px)').matches;
+  let lockedY = 0;
+  const lockPage = () => {
+    document.body.classList.add('tdc-chat-open');
+    if (!isPhone()) return;
+    lockedY = window.scrollY;
+    document.body.style.top = `-${lockedY}px`;
+    document.body.classList.add('tdc-chat-locked');
+  };
+  const unlockPage = () => {
     document.body.classList.remove('tdc-chat-open');
-    launcher.focus();
+    if (!document.body.classList.contains('tdc-chat-locked')) return;
+    document.body.classList.remove('tdc-chat-locked');
+    document.body.style.top = '';
+    window.scrollTo({ top: lockedY, behavior: 'instant' });
   };
   launcher.addEventListener('click', () => (isOpen() ? close() : open()));
   closeBtn.addEventListener('click', close);
@@ -127,13 +148,19 @@
   /* ----- mobile keyboard handling -----
      On iOS/Android the soft keyboard doesn't resize the layout viewport, so
      100dvh keeps the panel full-screen and the input hides behind the keyboard.
-     We track the visualViewport and expose its height as --tdc-vh for CSS.    */
-  const syncViewport = () => {
+     We track the visualViewport and expose its height (--tdc-vh) and its
+     offset from the top of the layout viewport (--tdc-vv-top) for CSS. iOS
+     slides the visible area up instead of shrinking it, so the panel is
+     pinned to the TOP of what's visible, not to bottom:0 (which sits behind
+     the keyboard and pushed the header into the middle of the screen).    */
+  function syncViewport() {
     const vv = window.visualViewport;
     if (!vv) return;
-    document.documentElement.style.setProperty('--tdc-vh', vv.height + 'px');
+    const root = document.documentElement.style;
+    root.setProperty('--tdc-vh', vv.height + 'px');
+    root.setProperty('--tdc-vv-top', Math.max(0, vv.offsetTop) + 'px');
     if (isOpen()) scroll();
-  };
+  }
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', syncViewport);
     window.visualViewport.addEventListener('scroll', syncViewport);

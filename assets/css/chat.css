@@ -144,13 +144,17 @@
   .tdc-chat-launch-label { display: none; }
   .tdc-chat-launcher { padding: 10px 8px 10px 12px; }
   .tdc-chat-panel {
-    right: 0; left: 0; bottom: 0; width: 100%;
-    /* --tdc-vh is set from visualViewport.height so the panel shrinks
-       above the on-screen keyboard; falls back to 100dvh. */
+    /* pinned to the top of the visible area (visualViewport) so the header
+       stays at the top and the input sits right above the keyboard on iOS;
+       falls back to a plain full-screen panel. */
+    top: var(--tdc-vv-top, 0px); right: 0; left: 0; bottom: auto; width: 100%;
     height: var(--tdc-vh, 100dvh);
     border-radius: 0;
   }
+  .tdc-chat-head { padding-top: calc(16px + env(safe-area-inset-top)); }
+  .tdc-chat-foot { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
   body.tdc-chat-open { overflow: hidden; }
+  body.tdc-chat-locked { position: fixed; left: 0; right: 0; width: 100%; }
   body.tdc-chat-open .tdc-chat-launcher { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
