@@ -66,7 +66,12 @@
 
     const gridCls = list.length === 1 ? 'rv-grid rv-grid-1' : list.length === 2 ? 'rv-grid rv-grid-2' : 'rv-grid';
 
-    mount.innerHTML = `${summary}<div class="${gridCls}">${list.map(renderCard).join('')}</div>`;
+    const total = data.total || list.length;
+    const seeAll = data.seeAllUrl && total > list.length
+      ? `<p class="rv-see-all"><a href="${esc(data.seeAllUrl)}" target="_blank" rel="noopener">See all ${total} reviews on Google</a></p>`
+      : '';
+
+    mount.innerHTML = `${summary}<div class="${gridCls}">${list.map(renderCard).join('')}</div>${seeAll}`;
 
     // Re-arm reveal animations if the site's observer has already passed
     if (document.documentElement.classList.contains('reveal-armed')) {

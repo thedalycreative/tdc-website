@@ -135,6 +135,19 @@
   margin-top: 1px;
 }
 
+/* ---- See all link (shown when there are more reviews than cards) ---- */
+.rv-see-all {
+  text-align: center;
+  margin: 24px 0 0;
+}
+.rv-see-all a {
+  color: var(--cerise-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rv-see-all a::after { content: ' →'; }
+
 /* ---- Empty state ---- */
 .rv-empty {
   text-align: center;
